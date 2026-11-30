@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PenerbitController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\BookController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -50,13 +51,16 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin');
 
     // Placeholder modul anggota dan buku
-    Route::view('/buku', 'placeholder', [
-        'judul' => 'Data Buku',
-        'deskripsi' => 'Modul Data Buku dikerjakan oleh Individu A.',
-    ])->name('buku.placeholder');
-
     Route::view('/anggota', 'placeholder', [
         'judul' => 'Data Anggota',
         'deskripsi' => 'Modul Data Anggota dikerjakan oleh Individu B.',
     ])->name('anggota.placeholder');
+    // Buku
+    Route::get('/books', [BookController::class, 'index'])
+        ->middleware('role:admin,mahasiswa')
+        ->name('books.index');
+
+    Route::resource('books', BookController::class)
+        ->except(['index', 'show'])
+        ->middleware('role:admin');
 });

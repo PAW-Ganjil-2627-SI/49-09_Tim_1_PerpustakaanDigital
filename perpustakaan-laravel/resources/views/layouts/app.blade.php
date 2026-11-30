@@ -228,7 +228,7 @@
         <a href="{{ route('home') }}">Beranda</a>
 
         @auth
-            <a href="{{ route('buku.placeholder') }}">Buku</a>
+            <a href="{{ route('books.index') }}">Buku</a>
             <a href="{{ route('anggota.placeholder') }}">Anggota</a>
             <a href="{{ route('penerbit.index') }}">Penerbit</a>
             <a href="{{ route('supplier.index') }}">Supplier</a>

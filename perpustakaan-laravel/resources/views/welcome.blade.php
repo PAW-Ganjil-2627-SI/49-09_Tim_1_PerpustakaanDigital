@@ -79,7 +79,7 @@
             <div class="icon">📚</div>
             <h3>Data Buku</h3>
             <p>Kelola informasi dan katalog koleksi buku.</p>
-            <a href="{{ route('buku.placeholder') }}">Kelola Buku →</a>
+            <a href="{{ route('books.index') }}">Kelola Buku -></a>
         </div>
 
         <div class="module">
