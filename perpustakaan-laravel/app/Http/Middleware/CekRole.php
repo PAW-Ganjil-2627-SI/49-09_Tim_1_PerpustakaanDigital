@@ -13,12 +13,9 @@ class CekRole
         Closure $next,
         string ...$roles
     ): Response {
-        // Memastikan pengguna sudah login
         if (!$request->user()) {
             abort(401, 'Silakan login terlebih dahulu.');
         }
-
-        // Memastikan role sesuai dengan hak akses
         if (!in_array($request->user()->role, $roles, true)) {
             abort(403, 'Kamu tidak memiliki hak akses.');
         }
