@@ -26,5 +26,32 @@ class SupplierSeeder extends Seeder
                 'wilayah_asal' => 'Jawa Barat',
             ]
         );
+
+        Supplier::firstOrCreate(
+            ['nama_supplier' => 'CV Pustaka Jaya'],
+            [
+                'kontak_sales' => '081234567897',
+                'alamat' => 'Surabaya',
+                'wilayah_asal' => 'Jawa Timur',
+            ]
+        );
+
+        Supplier::firstOrCreate(
+            ['nama_supplier' => 'PT Buku Nusantara'],
+            [
+                'kontak_sales' => '081234567898',
+                'alamat' => 'Semarang',
+                'wilayah_asal' => 'Jawa Tengah',
+            ]
+        );
+
+        Supplier::firstOrCreate(
+            ['nama_supplier' => 'CV Sinar Ilmu'],
+            [
+                'kontak_sales' => '081234567899',
+                'alamat' => 'Yogyakarta',
+                'wilayah_asal' => 'DI Yogyakarta',
+            ]
+        );
     }
 }

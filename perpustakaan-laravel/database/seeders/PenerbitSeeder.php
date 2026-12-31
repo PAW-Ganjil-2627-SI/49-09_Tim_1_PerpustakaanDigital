@@ -35,5 +35,23 @@ class PenerbitSeeder extends Seeder
                 'wilayah_asal' => 'DI Yogyakarta',
             ]
         );
+        
+        Penerbit::firstOrCreate(
+            ['nama_penerbit' => 'Mizan Pustaka'],
+            [
+                'kontak_sales' => '081234567893',
+                'alamat' => 'Bandung',
+                'wilayah_asal' => 'Jawa Barat',
+            ]
+        );
+
+        Penerbit::firstOrCreate(
+            ['nama_penerbit' => 'Andi Publisher'],
+            [
+                'kontak_sales' => '081234567894',
+                'alamat' => 'Yogyakarta',
+                'wilayah_asal' => 'DI Yogyakarta',
+            ]
+        );
     }
 }
